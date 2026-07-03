@@ -42,6 +42,7 @@ find . \
   -not -path "./node_modules/*" \
   -not -path "./.git/*" \
   -not -path "./dist/*" \
+  -not -path "./.next/*" \
   -exec $SED -i \
     -e "s/REPLACE_SITE_NAME/${WORKER_NAME}/g" \
     -e "s/REPLACE_SITE_TITLE/${SITE_TITLE}/g" \
@@ -50,6 +51,7 @@ find . \
     -e "s/REPLACE_CONTACT_EMAIL/${CONTACT_EMAIL}/g" \
     -e "s/REPLACE_HERO_HEADLINE/${HERO_HEADLINE}/g" \
     -e "s/REPLACE_HERO_SUBHEADLINE/${HERO_SUBHEADLINE}/g" \
+    -e "s/REPLACE_SITE_DESCRIPTION/${HERO_SUBHEADLINE}/g" \
     {} +
 
 echo "✅ Placeholders replaced."
